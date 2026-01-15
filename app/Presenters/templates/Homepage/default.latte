@@ -1,0 +1,42 @@
+{block content}
+
+	<main class="quest-page">
+
+		<header class="quest-header">
+			<p class="quest-dungeon">Dungeony</p>
+			<h1 class="quest-title">Vyber si jeskyni</h1>
+		</header>
+
+		<section class="quest-form-section">
+			{if count($dungeons)}
+				<h3>Dostupné jeskyně</h3>
+
+				<div class="quest-nav-grid">
+					{foreach $dungeons as $dungeon}
+						<a n:href="Dungeon:default $dungeon->id, $dungeon->startQuestId"
+								class="quest-nav-link quest-nav-link--forward">
+							{$dungeon->name}
+							<span class="quest-nav-id">#{$dungeon->id}</span>
+						</a>
+					{/foreach}
+				</div>
+
+				<h4>Správa dungeonů</h4>
+				<div class="quest-nav-grid quest-nav-grid--back">
+					{foreach $dungeons as $dungeon}
+						<a n:href="Editor:default $dungeon->id"
+								class="quest-nav-link quest-nav-link--back">
+							✏️ Editovat {$dungeon->name}
+						</a>
+					{/foreach}
+				</div>
+			{else}
+				<p>Žádné dungeony zatím nejsou vytvořené.</p>
+			{/if}
+			<a n:href="Editor:newDungeon">➕ Vytvořit novou jeskyni</a>
+
+		</section>
+
+	</main>
+
+{/block}

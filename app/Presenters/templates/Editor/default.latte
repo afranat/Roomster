@@ -1,0 +1,67 @@
+{block content}
+
+	<main class="editor-page">
+
+		<header class="editor-header">
+			<h1>Editor jeskyně: {$dungeon->name}</h1>
+
+			<p>
+				<a n:href="Homepage:">← Zpět na seznam jeskyní</a>
+			</p>
+		</header>
+
+		<section class="editor-quests">
+			<h2>Seznam questů v této jeskyni</h2>
+
+			{if $quests->count()}
+				<table class="editor-quest-table">
+					<thead>
+					<tr>
+						<th>ID</th>
+						<th>Název</th>
+						<th>Popis</th>
+						<th>Akce</th>
+					</tr>
+					</thead>
+					<tbody>
+					{foreach $quests as $quest}
+						<tr>
+							<td>{$quest->id}</td>
+							<td>{$quest->name}</td>
+							<td>{$quest->description|truncate:80}</td>
+							<td>
+								{* Upravit quest v editoru *}
+    <a n:href="Editor:quest dungeonID => $dungeon->id, questID => $quest->id">
+										Otevřít
+								</a>
+
+    {* volitelně – zobrazit „hráčsky“ *}
+								|
+								<a n:href="Dungeon:default dungeonID => $dungeon->id, questID => $quest->id">
+									Zobrazit jako hráč
+								</a>
+							</td>
+
+						</tr>
+					{/foreach}
+					</tbody>
+				</table>
+			{else}
+				<p>V této jeskyni zatím nejsou žádné questy.</p>
+			{/if}
+		</section>
+
+		<section class="editor-new-quest">
+			<h2>Nový quest</h2>
+
+			<p>
+				<a class="btn btn-primary"
+						n:href="Editor:newQuest dungeonID => $dungeon->id">
+					+ Vytvořit nový quest
+				</a>
+			</p>
+		</section>
+
+	</main>
+
+{/block}

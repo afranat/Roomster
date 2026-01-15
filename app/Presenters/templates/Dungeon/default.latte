@@ -1,0 +1,83 @@
+{block content}
+
+	<main class="quest-page">
+
+		<header class="quest-header">
+			<p class="quest-dungeon">{$dungeon->name}</p>
+			<h1 class="quest-title">{$quest->name}</h1>
+		</header>
+
+		<section class="quest-body">
+			{if $quest->image}
+
+
+			<a href="#img-full" class="quest-media">
+				<img src="{$basePath}/pictures/{$quest->image}" alt="{$quest->name}">
+			</a>
+
+			<div id="img-full" class="lightbox">
+				<a href="#" class="lightbox-close"></a>
+				<img src="{$basePath}/pictures/{$quest->image}" alt="{$quest->name}">
+			</div>
+			{/if}
+
+			<div class="quest-text">
+				{if $quest->description}
+					<p>{$quest->description|noescape}</p>
+				{/if}
+{if $quest->link}
+					<div class="quest-link-box">
+						<a href="{$quest->link}" target="_blank" rel="noopener" class="quest-link-button">
+							🔗 Otevřít odkaz
+						</a>
+					</div>
+				{/if}
+
+            {if $quest->latex}
+					<h3>Úkol</h3>
+					<p>{$quest->latex|noescape}</p>
+				{/if}
+			</div>
+		</section>
+
+		<section class="quest-form-section">
+
+
+			{if !$isSolved && $quest->result != null}
+				<h3>Tvoje odpověď</h3>
+				{control resultForm}
+			{elseif $isSolved}
+				<p class="quest-solved">✅ Tento úkol už máš splněný, není třeba ho řešit znovu.</p>
+			{/if}
+		</section>
+
+		<section class="quest-navigation">
+			<h3>Kam dál?</h3>
+
+			<div class="quest-nav-grid">
+				{foreach $edgesFollow as $edge}
+					<a n:href="Dungeon:default $dungeon->id, $edge->end_id"
+							class="quest-nav-link quest-nav-link--forward">
+						{$edge->title}
+						<span class="quest-nav-id">#{$edge->end_id}</span>
+					</a>
+				{/foreach}
+			</div>
+
+			{if count($edgesBack)}
+				<h4>Zpátky</h4>
+				<div class="quest-nav-grid quest-nav-grid--back">
+					{foreach $edgesBack as $edge}
+						<a n:href="Dungeon:default $dungeon->id, $edge->begin_id"
+								class="quest-nav-link quest-nav-link--back">
+							{$edge->title_back}
+							<span class="quest-nav-id">#{$edge->begin_id}</span>
+						</a>
+					{/foreach}
+				</div>
+			{/if}
+		</section>
+
+	</main>
+
+{/block}

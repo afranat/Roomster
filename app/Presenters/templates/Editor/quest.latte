@@ -1,0 +1,115 @@
+{block content}
+
+	<main class="editor-quest-page">
+
+		<header class="editor-header">
+			<p>
+				<a n:href="Homepage:">← Zpět na seznam jeskyní</a> |
+				<a n:href="Editor:default dungeonID => $dungeon->id">← Zpět na seznam questů</a>
+			</p>
+
+			<h1>Quest: {$quest->name}</h1>
+			<p><strong>Jeskyně:</strong> {$dungeon->name}</p>
+		</header>
+
+		<section class="editor-quest-form">
+			<h2>Úprava questu</h2>
+
+			{control questForm}
+
+			<p class="editor-quest-actions">
+				<a n:href="Editor:newQuest dungeonID => $dungeon->id, beginQuestID => $quest->id"
+						class="btn btn-secondary">
+					+ Připojit nový quest za tento
+				</a>
+			</p>
+		</section>
+
+
+
+		<section class="editor-edges-from">
+			<h2>Hrany z tohoto questu</h2>
+
+			{if $edgesFrom->count()}
+				<ul>
+					{foreach $edgesFrom as $edge}
+						{var $target = $edge->ref('quests', 'end_id')}
+						<li>
+							→
+							{if $target}
+								<strong>{$target->name}</strong> (ID {$target->id})
+							{else}
+								quest ID {$edge->end_id}
+							{/if}
+
+                        {if $edge->title}
+								– {$edge->title}
+							{/if}
+
+							|
+							<a n:href="Editor:quest dungeonID => $dungeon->id, questID => $edge->end_id">
+								Upravit cílový quest
+							</a>
+						</li>
+					{/foreach}
+				</ul>
+			{else}
+				<p>Z tohoto questu zatím nikam nevede žádná hrana.</p>
+			{/if}
+		</section>
+
+		<section class="editor-edges-to">
+			<h2>Hrany do tohoto questu</h2>
+
+			{if $edgesTo->count()}
+				<ul>
+					{foreach $edgesTo as $edge}
+						{var $source = $edge->ref('quests', 'begin_id')}
+						<li>
+							z
+							{if $source}
+								<strong>{$source->name}</strong> (ID {$source->id})
+							{else}
+								quest ID {$edge->begin_id}
+							{/if}
+
+                        {if $edge->title_back}
+								– {$edge->title_back}
+							{/if}
+
+							|
+							<a n:href="Editor:quest dungeonID => $dungeon->id, questID => $edge->begin_id">
+								Upravit zdrojový quest
+							</a>
+						</li>
+					{/foreach}
+				</ul>
+			{else}
+				<p>Do tohoto questu zatím nevede žádná hrana.</p>
+			{/if}
+		</section>
+
+		<section class="editor-edge-form">
+			<h2>Přidat novou hranu z tohoto questu</h2>
+
+			{control edgeForm}
+		</section>
+		<div class="editor-danger-zone">
+
+			<a n:href="deleteQuest! questId => $quest->id"
+					onclick="return confirm('Opravdu chcete smazat celý quest? Operace je nevratná.');"
+					class="btn btn-danger">
+				🗑 Smazat quest včetně všech hran
+			</a>
+
+			<a n:href="removeQuestFromDungeon! questId => $quest->id, dungeonId => $dungeon->id"
+					onclick="return confirm('Odebrat quest z této jeskyně? Hrany uvnitř jeskyně budou odstraněny.');"
+					class="btn btn-warning">
+				🔗 Odebrat quest pouze z této jeskyně
+			</a>
+
+		</div>
+
+	</main>
+
+{/block}

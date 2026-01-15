@@ -1,0 +1,29 @@
+{block content}
+
+    <main class="editor-new-quest-page">
+
+        <header class="editor-header">
+            <p>
+                <a n:href="Homepage:">← Zpět na seznam jeskyní</a> |
+                <a n:href="Editor:default dungeonID => $dungeon->id">← Zpět na editor jeskyně</a>
+            </p>
+
+            <h1>Nový quest v jeskyni: {$dungeon->name}</h1>
+
+            {ifset $beginQuest}
+                <p>
+                    Navazuje na quest:
+                    <strong>{$beginQuest->name}</strong> (ID {$beginQuest->id})
+                </p>
+            {/ifset}
+        </header>
+
+        <section class="editor-new-quest-form">
+            <h2>Základní údaje o questu</h2>
+
+            {control newQuestForm}
+        </section>
+
+    </main>
+
+{/block}
